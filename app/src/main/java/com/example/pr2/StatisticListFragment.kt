@@ -1,17 +1,13 @@
 package com.example.pr2
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.compose.runtime.annotation.R
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.android.pr_room_moskvina.databinding.FragmentStatisticListBinding
-import com.example.pract_room1_melekhovamarina.MainActivity
-import com.example.pract_room1_melekhovamarina.R
-import com.example.pract_room1_melekhovamarina.SudokuMasterApp
-import com.example.pract_room1_melekhovamarina.databinding.FragmentStatisticListBinding
+import com.example.pr2.databinding.FragmentStatisticListBinding
 import kotlinx.coroutines.launch
 
 class StatisticListFragment : Fragment() {
@@ -22,9 +18,7 @@ class StatisticListFragment : Fragment() {
     private lateinit var adapter: StatisticAdapter
 
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         _binding = FragmentStatisticListBinding.inflate(inflater, container, false)
         return binding.root
@@ -71,5 +65,4 @@ class StatisticListFragment : Fragment() {
     companion object {
         fun newInstance() = StatisticListFragment()
     }
-
 }

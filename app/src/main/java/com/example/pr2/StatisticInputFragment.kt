@@ -1,4 +1,5 @@
 package com.example.pr2
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -7,13 +8,10 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import com.example.pract_room1_melekhovamarina.MainActivity
-import com.example.pract_room1_melekhovamarina.R
-import com.example.pract_room1_melekhovamarina.SudokuMasterApp
-import com.example.pract_room1_melekhovamarina.data.DifficultyLevelsDbEntity
-import com.example.pract_room1_melekhovamarina.data.ResultsDbEntity
-import com.example.pract_room1_melekhovamarina.data.Statistic
-import com.example.pract_room1_melekhovamarina.databinding.FragmentStatisticInputBinding
+import com.example.pr2.data.DifficultyLevelsDbEntity
+import com.example.pr2.data.ResultsDbEntity
+import com.example.pr2.data.Statistic
+import com.example.pr2.databinding.FragmentStatisticInputBinding
 import kotlinx.coroutines.launch
 
 class StatisticInputFragment : Fragment() {
@@ -25,9 +23,7 @@ class StatisticInputFragment : Fragment() {
     private var results: List<ResultsDbEntity> = emptyList()
 
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         _binding = FragmentStatisticInputBinding.inflate(inflater, container, false)
         return binding.root
@@ -52,16 +48,16 @@ class StatisticInputFragment : Fragment() {
                 android.R.layout.simple_spinner_dropdown_item,
                 results.map { it.resultName }
             )
-
             updateDifficultyDetails()
         }
 
-        binding.spinnerDifficulty.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, v: View?, position: Int, id: Long) {
-                updateDifficultyDetails()
+        binding.spinnerDifficulty.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) {
+                    updateDifficultyDetails()
+                }
+                override fun onNothingSelected(p: AdapterView<*>?) = Unit
             }
-            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
-        }
 
         binding.btnSave.setOnClickListener { saveStatistic() }
     }

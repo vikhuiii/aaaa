@@ -1,10 +1,8 @@
 package com.example.pr2
+
 import android.app.Application
-import androidx.room.Database
-import com.bignerdranch.android.pr_room_moskvina.data.AppDatabase
-import com.bignerdranch.android.pr_room_moskvina.data.StatisticRepository
-import com.example.pract_room1_melekhovamarina.data.AppDatabase
-import com.example.pract_room1_melekhovamarina.data.StatisticRepository
+import com.example.pr2.data.AppDatabase
+import com.example.pr2.data.StatisticRepository
 
 class SudokuMasterApp : Application() {
 
@@ -14,7 +12,6 @@ class SudokuMasterApp : Application() {
     override fun onCreate() {
         super.onCreate()
         val database = AppDatabase.getDatabase(this)
-
         statisticRepository = StatisticRepository(database.getStatisticDao())
     }
 }

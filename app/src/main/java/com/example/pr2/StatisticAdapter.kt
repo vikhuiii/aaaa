@@ -1,11 +1,11 @@
 package com.example.pr2
+
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.example.pract_room1_melekhovamarina.R
-import com.example.pract_room1_melekhovamarina.data.StatisticInfoTuple
-import com.example.pract_room1_melekhovamarina.databinding.ItemStatisticBinding
+import com.example.pr2.data.StatisticInfoTuple
+import com.example.pr2.databinding.ItemStatisticBinding
 
 class StatisticAdapter(
     private var items: List<StatisticInfoTuple>
